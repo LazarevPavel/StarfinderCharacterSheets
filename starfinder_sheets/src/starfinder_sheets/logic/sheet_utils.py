@@ -1,6 +1,5 @@
-import dataclasses
 import json
-import os
+from pathlib import Path
 from typing import List, Dict
 
 from dacite import from_dict
@@ -19,16 +18,29 @@ def dict_to_dataclass(sheet: Dict):
 
 
 def find_and_read_all_sheets(path: str) -> List[Dict]:
-    """ Найти и вычитать все имеющиеся листы персонажей """
+    """Найти и прочитать все листы персонажей с обработкой ошибок"""
     sheets = []
+    path_obj = Path(path)  # Используем pathlib для кросс-платформенности
 
-    for root, dirs, files in os.walk(path):
-        for filename in files:
-            if filename.startswith('sheet') and filename.endswith('.json'):
-                file_path = path + '\\' + str(filename)
-                with open(file_path, 'r') as f:
-                    json_sheet = f.read()
-                    sheets.append(json.loads(json_sheet))
+    if not path_obj.exists():
+        print(f"Директория {path} не существует!")
+        return sheets
+
+    try:
+        # Ищем только в указанной директории (без рекурсии)
+        for file in path_obj.glob('sheet_*.json'):
+            try:
+                with open(file, 'r', encoding='utf-8') as f:
+                    data = json.load(f)  # Читаем и парсим за один шаг
+                    sheets.append(data)
+            except (json.JSONDecodeError, UnicodeDecodeError) as e:
+                print(f"Ошибка чтения файла {file}: {e}")
+            except Exception as e:
+                print(f"Неожиданная ошибка с файлом {file}: {e}")
+
+    except Exception as e:
+        print(f"Ошибка при сканировании директории: {e}")
+
     return sheets
 
 

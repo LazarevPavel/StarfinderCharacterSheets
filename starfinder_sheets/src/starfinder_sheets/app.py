@@ -13,7 +13,7 @@ class Starfindercharactersheets(toga.App):
     def startup(self):
         self.main_window = toga.MainWindow(title=self.formal_name)
 
-        characters_list = CharactersListBox(self.paths.data, gui_parent=self.main_window).build()
+        characters_list = CharactersListBox(gui_parent=self.main_window).build()
 
         self.main_window.content = characters_list
         self.main_window.show()

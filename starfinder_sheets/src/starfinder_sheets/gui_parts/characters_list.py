@@ -29,12 +29,8 @@ class CharactersListBox(Box):
                 container.refresh()
             return True
 
-    def __init__(self, data_path: Path, gui_parent: MainWindow):
+    def __init__(self, gui_parent: MainWindow):
         super().__init__(style=Pack(direction=COLUMN))
-
-        # путь поиска файлов
-        self.data_path = str(data_path)
-
         # листы персонажей в датакласс формате, ключом выступает имя файла (id)
         self.sheets: Dict[str, SheetData] = {}
 
@@ -46,15 +42,15 @@ class CharactersListBox(Box):
             data=[]
         )
 
-        self.get_sheets(self.data_path)
+        self.get_sheets()
         self.fill_sheets_list()
 
         # ссылка на породивший нас объект (в нашем случае MainWindow)
         self.gui_parent = gui_parent
 
-    def get_sheets(self, data_path: str):
+    def get_sheets(self):
         """ Найти и считать существующие листы персонажа """
-        sheets_list = find_and_read_all_sheets(data_path)
+        sheets_list = SheetFileManager().load_all_sheets()
 
         self.sheets = {}
         for sheet in sheets_list:
@@ -100,7 +96,7 @@ class CharactersListBox(Box):
     def delete_character(self):
         if self.sheets_list.selection:
             _id = self.sheets_list.selection.id
-            deleter = SheetFileManager(self.data_path)
+            deleter = SheetFileManager()
             deleter.delete(sheet_id=_id)
         self.refresh()
 
@@ -148,5 +144,5 @@ class CharactersListBox(Box):
     def refresh(self) -> None:
         """ Обновление рендера """
         super().refresh()
-        self.get_sheets(self.data_path)
+        self.get_sheets()
         self.fill_sheets_list()

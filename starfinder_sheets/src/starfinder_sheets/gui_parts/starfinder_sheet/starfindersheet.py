@@ -42,10 +42,9 @@ class StarfinderSheet(OptionContainer):
             )
         )
 
-    def save(self, data_path: str):
+    def save(self):
         """ Запись листа персонажа в файл """
-        #print(data_path)
         sheet_dict = self.values
-        saver = SheetFileManager(data_path)
-        success = saver.save(sheet_dict)
+        saver = SheetFileManager()
+        success = saver.save_sheet(sheet_dict)
         return success
