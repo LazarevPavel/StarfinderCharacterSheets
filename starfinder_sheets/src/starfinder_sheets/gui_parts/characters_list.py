@@ -39,7 +39,8 @@ class CharactersListBox(Box):
 
         self.sheets_list = DetailedList(
             id='sheets_detailed_list',
-            data=[]
+            data=[],
+            style=Pack(height=300)
         )
 
         self.get_sheets()
