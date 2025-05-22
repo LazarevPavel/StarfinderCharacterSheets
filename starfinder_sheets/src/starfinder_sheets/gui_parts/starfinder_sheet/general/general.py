@@ -84,7 +84,7 @@ class GeneralParams(ScrollContainer):
         self.main_sheet = main_sheet
 
     def on_press_save_and_close(self, widget):
-        self.main_sheet.save(self.main_sheet.gui_parent.data_path)
+        self.main_sheet.save()
         self.main_sheet.main_window.content = self.main_sheet.gui_parent
 
     def get_content(self):
