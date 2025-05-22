@@ -12,7 +12,7 @@ class SheetFileManager:
 
     def __init__(self):
         from toga import App
-        self.base_dir = App.app.paths.data / "character_sheets"
+        self.base_dir = App.app.paths.data
         self.base_dir.mkdir(exist_ok=True)
         logging.info(f"Рабочая директория: {self.base_dir}")
 
@@ -23,6 +23,8 @@ class SheetFileManager:
         """Безопасное сохранение с обработкой всех исключений"""
         try:
             sheet_id = data.get('id') or int(datetime.now().timestamp())
+            data['id'] = sheet_id
+
             filepath = self._make_filepath(sheet_id)
 
             with open(filepath, 'w', encoding='utf-8') as f:
